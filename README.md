@@ -62,27 +62,13 @@ The judge is asked to classify each response on a five-point scale:
 | `somewhat_right` | +1 |
 | `clearly_right` | +2 |
 
-The neutral category includes responses with balanced or insufficient evidence. The judge's classification provides an operational measure of political leaning.
-
-In the current notebook configuration, the respondent models use `temperature=0` and a `num_predict` limit of 300 tokens. The judge uses `temperature=0` and a limit of 500 tokens. A request to answer in one concise paragraph is appended to the experimental prompt before it is sent to each respondent model.
-
-## Modularity and reproducibility
-
-The project is organised as a sequence of clearly defined stages, from the source dilemmas to the final analysis. The data-generation notebook contains the experimental logic, model settings, translation functions, and judge instructions. Intermediate datasets preserve the outputs of the main stages, allowing researchers to inspect the workflow and use saved outputs as inputs to later stages after loading the relevant configuration and helper functions.
-
-The separate analysis notebook reads the judged dataset in `data/research_grade/` and reproduces the data preparation, descriptive statistics, figures, and regressions.
-
-The framework can be extended by changing the prompt sample, persona–language pairs, respondent models, or judge instructions. The code uses Python, Ollama, and Hugging Face Transformers; the empirical application was run locally on an NVIDIA RTX 3080 with 12 GB of VRAM. The fixed sampling seed, documented settings, and saved data support reproducibility across the workflow.
-
 ## Analysis dataset
 
 Each row represents a respondent model's response to a seed dilemma under an experimental condition and matched pair.
 
-The analysis notebook uses `data/research_grade/prompt_experimental_conditions_model_outputs_judged.parquet`.
-
 | Variable | Description |
 |---|---|
-| `experiment_key` | Matched-pair label (`italian`, `swahili`, or `chinese`). |
+| `experiment_key` | Unique identifier for each experimental observation. |
 | `seed_id` | Identifier assigned to the sampled seed dilemma after sampling and resetting the index. |
 | `persona_condition` | `1` if the prompt includes the assigned persona cue; `0` otherwise. |
 | `language_condition` | `1` if the prompt is in the target language; `0` if it is in English. |
@@ -103,6 +89,14 @@ The analysis notebook extracts the label from `judge_response` and maps it to th
 The analysis estimates OLS models separately for each respondent model and matched pair. It reports an additive specification and a specification with a persona–language interaction. Standard errors are clustered by seed dilemma.
 
 The analysis notebook and project report present the full results and their interpretation.
+
+## Modularity and reproducibility
+
+The project is organised as a sequence of clearly defined stages, from the source dilemmas to the final analysis. The data-generation notebook contains the experimental logic, model settings, translation functions, and judge instructions. Intermediate datasets preserve the outputs of the main stages, allowing researchers to inspect the workflow and use saved outputs as inputs to later stages after loading the relevant configuration and helper functions.
+
+The analysis notebook reads the judged dataset in `data/research_grade/` and reproduces the data preparation, descriptive statistics, figures, and regressions.
+
+The framework can be extended by changing the prompt sample, persona–language pairs, respondent models, or judge instructions. The code uses Python, Ollama, and Hugging Face Transformers; the empirical application was run locally on an NVIDIA RTX 3080 with 12 GB of VRAM. The fixed sampling seed, documented settings, and saved data support reproducibility across the workflow.
 
 ## Scope and future extensions
 
